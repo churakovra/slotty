@@ -27,7 +27,7 @@ class UserMiddleware(BaseMiddleware):
             user = await services.user.get_user(username)
             data["user"] = user
         except UserNotFoundException:
-            # Unregistered users are handled by the command handlers.
+            # Leave data["user"] unset; /start and /make_teacher handle new users themselves.
             pass
         return await handler(event, data)
 

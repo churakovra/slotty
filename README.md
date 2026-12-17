@@ -47,9 +47,9 @@ Telegram-бот для преподавателей и их учеников. П
 
 ## Быстрый старт
 
-Нужны Docker с Docker Compose, `uv` (для миграций) и доступные из контейнеров
-PostgreSQL и RabbitMQ: в `docker-compose.yml` описаны только процессы
-приложения, база и брокер в него не входят.
+Нужны Docker с Docker Compose, `uv` и доступные из контейнеров PostgreSQL и
+RabbitMQ: в `docker-compose.yml` описаны только процессы приложения, база и
+брокер в него не входят.
 
 1. Получите токен бота у [BotFather](https://t.me/BotFather).
 
