@@ -18,8 +18,9 @@ tests/
     └── repositories/
 ```
 
-The current suite contains 52 test functions, which expand through
-parametrization to 102 collected unit test cases before integration tests.
+The current suite contains 112 test functions (92 of them in `tests/unit`).
+Parametrization expands them to 119 collected unit test cases and 146 collected
+cases including integration tests.
 
 ## Unit tests
 
