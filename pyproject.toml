@@ -8,29 +8,24 @@ dependencies = [
     "aio-pika>=9.6.1",
     "aiogram>=3.21.0",
     "alembic>=1.16.4",
-    "async>=0.6.2",
     "asyncpg>=0.30.0",
     "colorlog>=6.9.0",
     "debugpy>=1.8.20",
     "greenlet>=3.2.3",
-    "pg>=0.1",
-    "psycopg2-binary>=2.9.10",
     "pydantic>=2.11.7",
-    "pytest-asyncio>=1.1.0",
     "python-dotenv>=1.1.1",
-    "ruff>=0.15.0",
     "sqlalchemy>=2.0.41",
-    "stubs>=1.0.0",
     "tabulate>=0.9.0",
-    "types-tabulate>=0.9.0.20241207",
 ]
 
 [dependency-groups]
 dev = [
     "mypy>=1.17.1",
     "pytest>=8.4.1",
+    "pytest-asyncio>=1.1.0",
     "pytest-cov>=6.2.1",
     "pytest-mock>=3.15.1",
+    "types-tabulate>=0.9.0.20241207",
 ]
 lint = [
     "ruff>=0.15.0",
