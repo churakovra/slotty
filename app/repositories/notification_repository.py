@@ -63,4 +63,7 @@ class NotificationRepository(BaseRepository):
                 Slot.dt_start < end_at,
             )
         )
-        return [(chat_id, dt_start) for chat_id, dt_start in await self.session.execute(stmt)]
+        return [
+            (chat_id, dt_start)
+            for chat_id, dt_start in await self.session.execute(stmt)
+        ]

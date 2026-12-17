@@ -56,9 +56,7 @@ async def handle_state(
         msg = BotMessage(
             text=str.format(
                 message_text,
-                student=", ".join(
-                    [student.username for student in attached_students]
-                ),
+                student=", ".join([student.username for student in attached_students]),
             )
         )
         await message.answer(**msg.to_aiogram_kwargs())

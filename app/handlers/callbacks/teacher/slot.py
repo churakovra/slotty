@@ -128,9 +128,7 @@ async def info(
     await callback.answer()
 
 
-@router.callback_query(
-        SlotsClearCallback.filter(~F.confirmed)
-)
+@router.callback_query(SlotsClearCallback.filter(~F.confirmed))
 async def confirm(
     callback: CallbackQuery,
     callback_data: SlotsClearCallback,
@@ -141,6 +139,7 @@ async def confirm(
     )
     await callback.message.answer(**message.to_aiogram_kwargs())
     await callback.answer()
+
 
 @router.callback_query(
     and_f(
@@ -177,7 +176,6 @@ async def clear_slots(
 async def delete(
     callback: CallbackQuery, callback_data: SlotDeleteCallback, services: Services
 ):
-    # TODO потестить. Посмотреть, будет ли работать cascade delete.
     await services.slot.delete_slot(callback_data.uuid)
 
     markup = teacher_main_menu()
@@ -209,9 +207,7 @@ async def statistics(
         message = BotMessage(text=BotStrings.Teacher.SLOTS_NOT_FOUND)
         await callback.message.answer(**message.to_aiogram_kwargs())
     except SlotsNotFoundException:
-        message = BotMessage(
-            text=BotStrings.Teacher.SLOTS_NOT_FOUND
-        )
+        message = BotMessage(text=BotStrings.Teacher.SLOTS_NOT_FOUND)
         await callback.message.answer(**message.to_aiogram_kwargs())
     finally:
         await callback.answer()

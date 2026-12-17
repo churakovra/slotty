@@ -31,7 +31,9 @@ def make_services(mocker, *, teacher, students, unknown_students=None):
     )
 
 
-async def test_attaches_students_and_notifies_them(mocker, valid_teacher, valid_student):
+async def test_attaches_students_and_notifies_them(
+    mocker, valid_teacher, valid_student
+):
     teacher_uuid = uuid4()
     message = make_message(mocker, text="@test-student")
     state = make_state(mocker, teacher_uuid=teacher_uuid)
@@ -53,9 +55,7 @@ async def test_attaches_students_and_notifies_them(mocker, valid_teacher, valid_
     sender.send.assert_awaited_once_with(
         message=BotMessage(
             text=BotStrings.Student.ATTACHED_TO_TEACHER.format(
-                teacher_name=(
-                    f"{valid_teacher.firstname} {valid_teacher.lastname}"
-                ),
+                teacher_name=(f"{valid_teacher.firstname} {valid_teacher.lastname}"),
                 teacher_username=valid_teacher.username,
             )
         ),
@@ -87,8 +87,6 @@ async def test_unknown_students_do_not_trigger_notifications(mocker, valid_teach
     sender.send.assert_not_awaited()
     state.clear.assert_awaited_once()
     assert message.answer.await_args_list[0].kwargs["text"] == (
-        BotStrings.Teacher.TEACHER_STUDENT_ADD_UNKNOWN_STUDENT.format(
-            student="missing"
-        )
+        BotStrings.Teacher.TEACHER_STUDENT_ADD_UNKNOWN_STUDENT.format(student="missing")
     )
     assert message.answer.await_args_list[-1].kwargs["text"] == BotStrings.Common.MENU

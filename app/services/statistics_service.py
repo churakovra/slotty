@@ -46,7 +46,9 @@ class StatisticsService:
     ):
         if slot_repository is None:
             if session is None:
-                raise ValueError("StatisticsService requires session or slot_repository")
+                raise ValueError(
+                    "StatisticsService requires session or slot_repository"
+                )
             slot_repository = SlotRepository(session)
         if user_repository is None and session is not None:
             user_repository = UserRepository(session)
@@ -173,12 +175,15 @@ class StatisticsService:
             raise ValueError("StatisticsService requires user_repository")
 
         start_at, end_at = self._period_bounds(StatisticsPeriod.WEEK)
-        total_users, total_teachers, total_students = (
-            await self._user_repository.get_admin_counts()
-        )
-        total_lessons, active_teachers = await self._slot_repository.get_admin_week_stats(
-            start_at, end_at
-        )
+        (
+            total_users,
+            total_teachers,
+            total_students,
+        ) = await self._user_repository.get_admin_counts()
+        (
+            total_lessons,
+            active_teachers,
+        ) = await self._slot_repository.get_admin_week_stats(start_at, end_at)
         return AdminStats(
             total_users=total_users,
             total_teachers=total_teachers,

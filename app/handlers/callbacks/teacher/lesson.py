@@ -93,7 +93,7 @@ async def select_spec(
     callback: CallbackQuery, callback_data: LessonUpdateCallback
 ) -> None:
     lesson_specs = {
-        "label": "Название",  # TODO mv spec key in enum or smth
+        "label": "Название",
         "duration": "Продолжительность",
         "price": "Цена",
     }
@@ -120,7 +120,7 @@ async def update_lesson_by_spec(
         "label": BotStrings.Teacher.TEACHER_LESSON_ADD_LABEL,
         "duration": BotStrings.Teacher.TEACHER_LESSON_ADD_DURATION,
         "price": BotStrings.Teacher.TEACHER_LESSON_ADD_PRICE,
-        None: "Ooops",  # TODO refactor this
+        None: "Ooops",  # fallback for an unexpected empty spec
     }
     await state.update_data(lesson_uuid=callback_data.uuid, spec=callback_data.spec)
     await state.set_state(ScheduleStates.wait_for_lesson_update)

@@ -39,7 +39,9 @@ async def test_list_slots_returns_schedule_text_with_resend_action(mocker):
     callback = make_callback(mocker)
     services = SimpleNamespace(
         teacher=SimpleNamespace(
-            get_teacher=mocker.AsyncMock(return_value=SimpleNamespace(uuid=teacher_uuid))
+            get_teacher=mocker.AsyncMock(
+                return_value=SimpleNamespace(uuid=teacher_uuid)
+            )
         ),
         slot=SimpleNamespace(get_slots=mocker.AsyncMock(return_value=[slot])),
     )
@@ -65,7 +67,9 @@ async def test_clear_slots_deletes_free_slots_for_selected_week(mocker):
     callback = make_callback(mocker)
     services = SimpleNamespace(
         teacher=SimpleNamespace(
-            get_teacher=mocker.AsyncMock(return_value=SimpleNamespace(uuid=teacher_uuid))
+            get_teacher=mocker.AsyncMock(
+                return_value=SimpleNamespace(uuid=teacher_uuid)
+            )
         ),
         slot=SimpleNamespace(delete_free_slots=mocker.AsyncMock(return_value=3)),
     )

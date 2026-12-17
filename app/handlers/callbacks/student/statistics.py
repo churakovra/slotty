@@ -13,9 +13,7 @@ from app.utils.enums.menu_type import MenuType
 router = Router()
 
 
-@router.callback_query(
-    StatisticsPeriodCallback.filter(F.menu_type == MenuType.STUDENT)
-)
+@router.callback_query(StatisticsPeriodCallback.filter(F.menu_type == MenuType.STUDENT))
 async def show_student_statistics(
     callback: CallbackQuery,
     callback_data: StatisticsPeriodCallback,

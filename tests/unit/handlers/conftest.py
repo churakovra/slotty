@@ -28,6 +28,4 @@ def services(mocker: MockerFixture):
 
 @pytest.fixture
 def command(mocker: MockerFixture):
-    return SimpleNamespace(
-        args="alice_teacher"
-    )
+    return SimpleNamespace(args="alice_teacher")

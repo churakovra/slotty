@@ -27,7 +27,7 @@ class UserMiddleware(BaseMiddleware):
             user = await services.user.get_user(username)
             data["user"] = user
         except UserNotFoundException:
-            # TODO send on_error event in NotificationService via rmq
+            # Unregistered users are handled by the command handlers.
             pass
         return await handler(event, data)
 

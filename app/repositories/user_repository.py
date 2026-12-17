@@ -44,7 +44,6 @@ class UserRepository(BaseRepository):
 
         stmt = update(User).where(User.uuid == user_uuid).values(**values)
         await self.execute(stmt)
-        # TODO add log to db with initiator_user, dt of changing status etc
 
     async def delete_user(self, user_uuid: UUID) -> None:
         stmt = delete(User).where(User.uuid == user_uuid)

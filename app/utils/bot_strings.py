@@ -48,9 +48,7 @@ class BotStrings:
         TEACHER_STUDENTS_ADD_SUCCESS = "Успешно добавил учеников {student}. Теперь они будут получать сообщения о новых окошках"
         TEACHER_STUDENT_ADD_SUCCESS = "Успешно добавил ученика {student}. Теперь он(а) будут получать сообщения о новых окошках"
         TEACHER_STUDENT_ADD_UNKNOWN_STUDENTS = "Смогу прикрепить всех кроме {student}\Пожалуйста проверьте, правильно ли указаны их логины"
-        TEACHER_STUDENT_ADD_UNKNOWN_STUDENT = (
-            "Смогу прикрепить всех кроме {student}\Пожалуйста проверьте, правильно ли указан логин"
-        )
+        TEACHER_STUDENT_ADD_UNKNOWN_STUDENT = "Смогу прикрепить всех кроме {student}\Пожалуйста проверьте, правильно ли указан логин"
 
         # * Unbind user
         TEACHER_STUDENT_DELETE = "Выберите ученика для удаления: "
@@ -115,7 +113,9 @@ class BotStrings:
         # * Notifications
         NOTIFICATION_ADD_TEXT = "Отправьте текст уведомления"
         NOTIFICATION_ADD_MINUTES = "За сколько минут до занятия отправлять?"
-        NOTIFICATION_ADD_MINUTES_ERROR = "Неверный формат. Укажите число минут: 60, 120, 1440..."
+        NOTIFICATION_ADD_MINUTES_ERROR = (
+            "Неверный формат. Укажите число минут: 60, 120, 1440..."
+        )
         NOTIFICATION_ADD_SUCCESS = "Уведомление создано"
         NOTIFICATIONS_LIST = "Ваши уведомления:"
         NOTIFICATIONS_NOT_FOUND = "Уведомления не найдены"
@@ -140,7 +140,9 @@ class BotStrings:
         RESCHEDULE_REQUESTS_NOT_FOUND = "Запросов на перенос нет"
         RESCHEDULE_APPROVED = "Перенос одобрен: {new_time}"
         RESCHEDULE_REJECTED = "Перенос отклонён"
-        RESCHEDULE_CREATED = "Ученик @{student} просит перенести занятие с {old_time} на {new_time}"
+        RESCHEDULE_CREATED = (
+            "Ученик @{student} просит перенести занятие с {old_time} на {new_time}"
+        )
 
         # * Statistics
         STATISTICS_PERIOD = "Выберите период:"

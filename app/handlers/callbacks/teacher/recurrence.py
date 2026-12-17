@@ -85,7 +85,9 @@ async def wait_for_recurrence_start_time(
 ) -> None:
     value = _parse_time(message.text)
     if value is None:
-        await message.answer(**BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs())
+        await message.answer(
+            **BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs()
+        )
         return
     await state.update_data(time_start=value)
     await state.set_state(ScheduleStates.wait_for_recurrence_end_time)
@@ -101,7 +103,9 @@ async def wait_for_recurrence_start_time(
 async def wait_for_recurrence_end_time(message: Message, state: FSMContext) -> None:
     value = _parse_time(message.text)
     if value is None:
-        await message.answer(**BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs())
+        await message.answer(
+            **BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs()
+        )
         return
     await state.update_data(time_end=value)
     await state.set_state(ScheduleStates.wait_for_recurrence_duration)
@@ -118,7 +122,9 @@ async def wait_for_recurrence_duration(message: Message, state: FSMContext) -> N
     try:
         duration = int((message.text or "").strip())
     except ValueError:
-        await message.answer(**BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs())
+        await message.answer(
+            **BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs()
+        )
         return
     await state.update_data(slot_duration=duration)
     await state.set_state(ScheduleStates.wait_for_recurrence_start_date)
@@ -134,7 +140,9 @@ async def wait_for_recurrence_duration(message: Message, state: FSMContext) -> N
 async def wait_for_recurrence_start_date(message: Message, state: FSMContext) -> None:
     value = _parse_date(message.text)
     if value is None:
-        await message.answer(**BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs())
+        await message.answer(
+            **BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs()
+        )
         return
     await state.update_data(date_start=value)
     await state.set_state(ScheduleStates.wait_for_recurrence_end_date)
@@ -150,7 +158,9 @@ async def wait_for_recurrence_start_date(message: Message, state: FSMContext) ->
 async def wait_for_recurrence_end_date(message: Message, state: FSMContext) -> None:
     value = _parse_date(message.text)
     if value is None:
-        await message.answer(**BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs())
+        await message.answer(
+            **BotMessage(text=BotStrings.Errors.INVALID_INPUT).to_aiogram_kwargs()
+        )
         return
     await state.update_data(date_end=value)
     data = await state.get_data()

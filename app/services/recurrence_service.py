@@ -25,7 +25,9 @@ class RecurrenceService:
             repository = RecurrenceRepository(session)
         if slot_repository is None:
             if session is None:
-                raise ValueError("RecurrenceService requires session or slot_repository")
+                raise ValueError(
+                    "RecurrenceService requires session or slot_repository"
+                )
             slot_repository = SlotRepository(session)
         self._repository = repository
         self._slot_repository = slot_repository

@@ -188,11 +188,10 @@ def test_action_keyboards():
         BotStrings.Menu.NEXT_WEEK,
         BotStrings.Menu.BACK,
     ]
-    assert labels(
-        confirm_action(
-            LessonDeleteCallback(uuid=uuid4())
-        )
-    ) == [BotStrings.Menu.YES, BotStrings.Menu.NO]
+    assert labels(confirm_action(LessonDeleteCallback(uuid=uuid4()))) == [
+        BotStrings.Menu.YES,
+        BotStrings.Menu.NO,
+    ]
     assert labels(
         lessons_to_assign(
             student_uuid=student_uuid,

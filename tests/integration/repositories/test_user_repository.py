@@ -95,9 +95,7 @@ class TestEditRole(Base):
 
 
 class TestDeleteUser(Base):
-    async def test_delete_user_cascades_related_rows(
-        self, setup_session, create_user
-    ):
+    async def test_delete_user_cascades_related_rows(self, setup_session, create_user):
         teacher = await create_user(UserRole.TEACHER)
         student = await create_user(UserRole.STUDENT)
         teachers = TeacherRepository(setup_session)

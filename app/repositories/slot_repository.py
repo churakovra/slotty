@@ -93,7 +93,9 @@ class SlotRepository(BaseRepository):
         )
         return await self.list_dto(stmt, SlotDTO)
 
-    async def unassign_slot(self, student_uuid: UUID, slot_uuid: UUID) -> SlotDTO | None:
+    async def unassign_slot(
+        self, student_uuid: UUID, slot_uuid: UUID
+    ) -> SlotDTO | None:
         slot = await self.get_slot(slot_uuid)
         if slot is None or slot.uuid_student != student_uuid:
             return None

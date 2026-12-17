@@ -14,9 +14,7 @@ class RecurrenceRepository(BaseRepository):
     def __init__(self, session: AsyncSession, *, auto_commit: bool = True):
         super().__init__(session, auto_commit=auto_commit)
 
-    async def create_rule(
-        self, rule_dto: CreateRecurrenceRuleDTO
-    ) -> RecurrenceRuleDTO:
+    async def create_rule(self, rule_dto: CreateRecurrenceRuleDTO) -> RecurrenceRuleDTO:
         rule = RecurrenceRule(**rule_dto.model_dump())
         return RecurrenceRuleDTO.model_validate(await self.add(rule))
 
